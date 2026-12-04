@@ -4,3 +4,5 @@ dist
 .vercel
 .hallmark/screens
 public/img/photos/*.png
+mwg-tmp.html
+.playwright-mcp
