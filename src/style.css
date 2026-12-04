@@ -260,7 +260,7 @@ h2 { font-weight: 300; }
 .addresses__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; margin-top: var(--space-2xl); }
 .lanes { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .lane { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg); align-items: start; padding: var(--space-lg) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); isolation: isolate; cursor: default; }
-.lane::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-card); background: linear-gradient(90deg, var(--color-accent-soft), color-mix(in oklab, var(--color-shade) 45%, var(--color-light)) 55%, transparent); opacity: 0; transform: scaleX(0.96); transform-origin: left; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.lane::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-accent-soft), color-mix(in oklab, var(--color-shade) 45%, var(--color-light)) 55%, transparent); opacity: 0; transform: scaleX(0.96); transform-origin: left; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .lane.is-active::before, .lane:focus-within::before { opacity: 1; transform: scaleX(1); }
 .lane__metro { font: 300 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
 .lane h3 { margin-top: var(--space-xs); font-size: var(--text-md); font-weight: 500; font-family: var(--font-body); letter-spacing: 0; }
