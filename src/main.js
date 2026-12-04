@@ -211,29 +211,164 @@ mm.add({ wide: '(min-width: 62rem)', motion: '(prefers-reduced-motion: no-prefer
   };
 });
 
-/* ---------- Bento: figures count up, one band of light crosses ---------- */
+/* ---------- Prices: odometer prices, a strike that draws, tilt with glare ---------- */
 const fmt = new Intl.NumberFormat('ru-RU');
+function buildOdometer(el) {
+  const text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  const wrap = document.createElement('span');
+  wrap.className = 'odo';
+  wrap.setAttribute('aria-hidden', 'true');
+  const strips = [];
+  for (const ch of text) {
+    if (/\d/.test(ch)) {
+      const col = document.createElement('span');
+      col.className = 'odo__col';
+      const strip = document.createElement('span');
+      strip.className = 'odo__strip';
+      for (let k = 0; k < 20; k++) { const d = document.createElement('span'); d.textContent = String(k % 10); strip.appendChild(d); }
+      col.appendChild(strip);
+      wrap.appendChild(col);
+      strips.push({ strip, digit: Number(ch) });
+    } else {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      wrap.appendChild(s);
+    }
+  }
+  el.replaceChildren(wrap);
+  /* rest on 0, roll one full turn plus the digit, left digits settle last */
+  strips.forEach(({ strip }) => gsap.set(strip, { yPercent: 0 }));
+  return () => strips.forEach(({ strip, digit }, i) => gsap.to(strip, {
+    yPercent: -((10 + digit) / 20) * 100, duration: 1.4 + (strips.length - i) * 0.12, ease: 'expo.out', delay: 0.05 * i,
+  }));
+}
+$$('.ticket').forEach((t, i) => {
+  const odoEl = $('[data-odo]', t);
+  if (reduced) { t.classList.add('is-in'); return; }
+  const roll = odoEl ? buildOdometer(odoEl) : () => {};
+  gsap.from(t, { opacity: 0, y: 40, rotateX: -8, duration: 1, ease: 'expo.out', delay: i * 0.08, scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
+  ScrollTrigger.create({ trigger: t, start: 'top 80%', once: true, onEnter: () => { t.classList.add('is-in'); roll(); } });
+});
+if (finePointer && !reduced) {
+  $$('[data-tilt]').forEach((card) => {
+    const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3.out' });
+    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3.out' });
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      ry((px - 0.5) * 6); rx((0.5 - py) * 6);
+      card.style.setProperty('--gx', `${px * 100}%`);
+      card.style.setProperty('--gy', `${py * 100}%`);
+      card.style.setProperty('--gs', `${100 - px * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+}
+const pricePhoto = $('.prices__photo img');
+if (pricePhoto && !reduced) {
+  gsap.fromTo(pricePhoto, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.prices', start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+
+/* ---------- Bento: tiles open, photos drift, the ring draws, figures count ---------- */
 $$('[data-count]').forEach((el) => {
   const target = Number(el.dataset.count);
   if (reduced) return;
   const o = { v: 0 };
   el.textContent = '0';
   ScrollTrigger.create({
-    trigger: el, start: 'top 85%', once: true,
-    onEnter: () => gsap.to(o, { v: target, duration: 1.8, ease: 'expo.out', onUpdate: () => { el.textContent = fmt.format(Math.round(o.v)); } }),
+    trigger: el, start: 'top 88%', once: true,
+    onEnter: () => gsap.to(o, { v: target, duration: 2, ease: 'expo.out', delay: 0.3, onUpdate: () => { el.textContent = fmt.format(Math.round(o.v)); } }),
   });
 });
-const sweep = $('.bento__sweep');
-if (sweep && !reduced) {
+$$('[data-tile]').forEach((tile, i) => {
+  tile.style.setProperty('--i', String(i % 3));
+  if (reduced) return;
+  ScrollTrigger.create({ trigger: tile, start: 'top 90%', once: true, onEnter: () => tile.classList.add('is-in') });
+  const img = $('.tile__img', tile);
+  if (img) gsap.fromTo(img, { scale: 1.18, yPercent: -4 }, { scale: 1.04, yPercent: 4, ease: 'none', scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+const ring = $('[data-ring]');
+if (ring && !reduced) {
+  const v = { p: 0 };
   ScrollTrigger.create({
-    trigger: '[data-bento]', start: 'top 60%', once: true,
-    onEnter: () => gsap.fromTo(sweep, { xPercent: -120, opacity: 1 }, { xPercent: 560, duration: 2.2, ease: 'power2.inOut', onComplete: () => gsap.set(sweep, { opacity: 0 }) }),
+    trigger: ring, start: 'top 85%', once: true,
+    onEnter: () => gsap.to(v, { p: Number(ring.dataset.ring), duration: 2, delay: 0.3, ease: 'expo.out', onUpdate: () => { ring.style.strokeDasharray = `${v.p} 100`; } }),
   });
 }
-$$('.tile, .price, .lane').forEach((el, i) => {
-  if (reduced) return;
-  gsap.from(el, { opacity: 0, y: 24, duration: 0.8, ease: 'expo.out', delay: (i % 4) * 0.06, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-});
+
+/* equipment chips: arrive in a wave, then one light passes along them once */
+const gear = $$('.gear li');
+if (gear.length && !reduced) {
+  gsap.set(gear, { opacity: 0, y: 10 });
+  ScrollTrigger.create({
+    trigger: '.gear', start: 'top 90%', once: true,
+    onEnter: () => {
+      gsap.to(gear, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.06 });
+      gear.forEach((li, i) => {
+        gsap.delayedCall(0.6 + i * 0.16, () => li.classList.add('is-lit'));
+        gsap.delayedCall(1.1 + i * 0.16, () => li.classList.remove('is-lit'));
+      });
+    },
+  });
+}
+
+/* ---------- Doctors: the curved wall (rotation from distance to the centre) ---------- */
+const docs = $$('[data-doc]');
+const docIndex = $('[data-doc-index]');
+function curveDoctors() {
+  const mid = window.innerWidth / 2;
+  let best = 0, bestD = Infinity;
+  docs.forEach((d, i) => {
+    const r = d.getBoundingClientRect();
+    const c = r.left + r.width / 2;
+    const n = gsap.utils.clamp(-1.4, 1.4, (c - mid) / (window.innerWidth * 0.55));
+    if (Math.abs(n) < bestD) { bestD = Math.abs(n); best = i; }
+    if (!reduced) d.style.transform = `translateZ(${-Math.abs(n) * 140}px) rotateY(${n * -24}deg) scale(${1 - Math.abs(n) * 0.06})`;
+  });
+  if (docIndex) docIndex.textContent = String(best + 1).padStart(2, '0');
+}
+const rail = $('[data-track]');
+rail?.addEventListener('scroll', () => requestAnimationFrame(curveDoctors), { passive: true });
+window.addEventListener('resize', curveDoctors);
+requestAnimationFrame(curveDoctors);
+
+/* ---------- Addresses: the map draws in, lanes and pins light each other ---------- */
+const map = $('[data-map]');
+if (map) {
+  const lines = $$('.map__river, .map__ring:not(.map__ring--sad)', map);
+  const pins = $$('.pin', map);
+  const lanes = $$('[data-clinic]');
+  const setActive = (id) => {
+    lanes.forEach((l) => l.classList.toggle('is-active', l.dataset.clinic === id));
+    pins.forEach((p) => p.classList.toggle('is-active', p.dataset.pin === id));
+  };
+  lanes.forEach((l) => {
+    l.addEventListener('pointerenter', () => setActive(l.dataset.clinic));
+    l.addEventListener('focusin', () => setActive(l.dataset.clinic));
+  });
+  pins.forEach((p) => p.addEventListener('click', () => {
+    setActive(p.dataset.pin);
+    const lane = lanes.find((l) => l.dataset.clinic === p.dataset.pin);
+    const det = lane && $('details', lane);
+    if (det) det.open = true;
+  }));
+  setActive('city');
+  if (!reduced) {
+    lines.forEach((ln) => {
+      const len = ln.getTotalLength();
+      gsap.set(ln, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.set($$('.pin__dot, .pin text', map), { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 75%', once: true } });
+    gsap.set('.map__ring--sad', { opacity: 0 });
+    tl.to(lines, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.15 })
+      .to('.map__ring--sad', { opacity: 1, duration: 0.8 }, '-=1.2')
+      .to($$('.pin__dot', map), { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, '-=0.9')
+      .to($$('.pin text', map), { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12 }, '-=0.6');
+    $$('.lane').forEach((el, i) => gsap.from(el, { opacity: 0, x: -24, duration: 0.8, ease: 'expo.out', delay: i * 0.07, scrollTrigger: { trigger: '.lanes', start: 'top 80%', once: true } }));
+  }
+}
 
 /* ---------- Doctors: pinned horizontal run ---------- */
 mm.add('(min-width: 62rem) and (prefers-reduced-motion: no-preference)', () => {
@@ -243,6 +378,7 @@ mm.add('(min-width: 62rem) and (prefers-reduced-motion: no-preference)', () => {
   const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 64);
   const tw = gsap.to(track, {
     x: () => -dist(), ease: 'none',
+    onUpdate: curveDoctors,
     scrollTrigger: { trigger: '.doctors__pin', pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.6, invalidateOnRefresh: true },
   });
   /* keyboard: bring a focused doctor into view by scrolling the page to the matching point of the run */

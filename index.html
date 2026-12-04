@@ -140,7 +140,7 @@
         </article>
         <article class="card" data-card>
           <figure class="card__media" data-slot="promo-aligner" data-alt="Прозрачный элайнер в солнечном свете">
-            <img src="/img/photos/aligner.webp" alt="Элайнеры SLlign" width="531" height="945" loading="lazy" style="object-position: 50% 60%">
+            <img src="/img/photos/gen-aligner.webp" alt="Прозрачный элайнер в солнечном свете" width="1254" height="1254" loading="lazy" style="object-position: 50% 55%">
           </figure>
           <div class="card__body">
             <h3>Элайнеры</h3>
@@ -151,7 +151,7 @@
         </article>
         <article class="card" data-card>
           <figure class="card__media" data-slot="promo-zoom" data-alt="Отбеливание Philips ZOOM 4">
-            <img src="/img/photos/zoom.webp" alt="Отбеливание лампой Philips ZOOM 4" width="1380" height="776" loading="lazy" style="object-position: 60% 50%">
+            <img src="/img/photos/gen-whitening.webp" alt="Белоснежная улыбка после отбеливания" width="1254" height="1254" loading="lazy" style="object-position: 60% 45%">
           </figure>
           <div class="card__body">
             <h3>Отбеливание Philips ZOOM 4</h3>
@@ -162,7 +162,7 @@
         </article>
         <article class="card" data-card>
           <figure class="card__media" data-slot="promo-veneers" data-alt="Керамические виниры E-max">
-            <img src="/img/photos/otbel.webp" alt="Голливудские виниры" width="576" height="1024" loading="lazy" style="object-position: 50% 40%">
+            <img src="/img/photos/gen-veneers.webp" alt="Керамические виниры E-max на стекле" width="1254" height="1254" loading="lazy" style="object-position: 50% 50%">
           </figure>
           <div class="card__body">
             <h3>Голливудские виниры E-max</h3>
@@ -173,7 +173,7 @@
         </article>
         <article class="card" data-card>
           <figure class="card__media" data-slot="promo-vector" data-alt="Аппарат Vector">
-            <img src="/img/photos/vector.webp" alt="Аппарат Vector для лечения дёсен" width="531" height="944" loading="lazy" style="object-position: 50% 55%">
+            <img src="/img/photos/gen-vector.webp" alt="Аппарат для лечения дёсен в солнечном свете" width="1254" height="1254" loading="lazy" style="object-position: 50% 55%">
           </figure>
           <div class="card__body">
             <h3>Vector-терапия</h3>
@@ -188,29 +188,48 @@
 
     <!-- First-visit prices -->
     <section class="prices" id="prices" aria-labelledby="prices-title">
-      <div class="container">
-        <h2 id="prices-title">Знакомство с SL</h2>
-        <p class="lead prices__lead">Первый визит по цене, которая не пугает.</p>
-        <div class="prices__grid">
-          <article class="price price--lead">
-            <h3>Гигиена Airflow, ультразвук, 3D КТ и консультация врача</h3>
-            <p class="price__now num">7 490 ₽</p>
-            <p class="price__was num"><s>14 000 ₽</s></p>
-            <a class="btn" href="#book">Записаться</a>
-          </article>
-          <article class="price">
-            <h3>3D КТ зубов с рекомендациями профильного врача</h3>
-            <p class="price__now num">990 ₽</p>
-            <p class="price__was num"><s>4 000 ₽</s></p>
-            <a class="btn btn--clear" href="https://slclinic.ru/stomatologicheskie-uslugi/kompjuternaja-tomografija-zubov">Подробнее <span class="visually-hidden">о КТ</span></a>
-          </article>
-          <article class="price">
-            <h3>Удаление любого зуба и 3D КТ всей полости рта</h3>
-            <p class="price__now num">3 990 ₽</p>
-            <p class="price__was num"><s>14 000 ₽</s></p>
-            <a class="btn btn--clear" href="https://slclinic.ru/ceny">Все цены</a>
-          </article>
+      <div class="container prices__grid">
+        <div class="prices__aside">
+          <h2 id="prices-title">Знакомство с SL</h2>
+          <p class="lead prices__lead">Первый визит по цене, которая не пугает.</p>
+          <figure class="prices__photo" data-parallax>
+            <img src="/img/photos/gen-vector.webp" alt="Ультразвуковой аппарат для профессиональной гигиены" width="1254" height="1254" loading="lazy">
+          </figure>
         </div>
+        <ol class="tickets">
+          <li class="ticket ticket--lead" data-tilt>
+            <div class="ticket__glare" aria-hidden="true"></div>
+            <h3>Гигиена, 3D КТ и консультация врача</h3>
+            <ul class="ticket__chips">
+              <li>Airflow</li><li>Ультразвук</li><li>3D КТ зубов</li><li>Консультация врача</li>
+            </ul>
+            <div class="ticket__prices">
+              <p class="ticket__now" data-odo>7 490 ₽</p>
+              <p class="ticket__was"><s>14 000 ₽</s></p>
+            </div>
+            <a class="btn" href="#book">Записаться</a>
+          </li>
+          <li class="ticket" data-tilt>
+            <div class="ticket__glare" aria-hidden="true"></div>
+            <h3>3D КТ зубов</h3>
+            <p class="ticket__desc">С рекомендациями профильного врача</p>
+            <div class="ticket__prices">
+              <p class="ticket__now" data-odo>990 ₽</p>
+              <p class="ticket__was"><s>4 000 ₽</s></p>
+            </div>
+            <a class="btn btn--clear" href="https://slclinic.ru/stomatologicheskie-uslugi/kompjuternaja-tomografija-zubov">Подробнее <span class="visually-hidden">о КТ</span></a>
+          </li>
+          <li class="ticket" data-tilt>
+            <div class="ticket__glare" aria-hidden="true"></div>
+            <h3>Удаление любого зуба</h3>
+            <p class="ticket__desc">И 3D КТ всей полости рта</p>
+            <div class="ticket__prices">
+              <p class="ticket__now" data-odo>3 990 ₽</p>
+              <p class="ticket__was"><s>14 000 ₽</s></p>
+            </div>
+            <a class="btn btn--clear" href="https://slclinic.ru/ceny">Все цены</a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -219,101 +238,130 @@
       <div class="container">
         <h2 id="about-title">Создаём здоровые улыбки с 2003 года</h2>
         <div class="bento" data-bento>
-          <div class="bento__sweep" aria-hidden="true"></div>
-          <article class="tile tile--figure">
-            <p class="tile__figure num"><span data-count="50000">50 000</span>+</p>
-            <p class="tile__label">восстановленных зубов за 20 лет</p>
-          </article>
-          <figure class="tile tile--photo" data-slot="about-interior" data-alt="Кабинет SLclinic">
-            <img src="/img/photos/assistants.webp" alt="Врач и ассистент SLclinic во время лечения" width="1380" height="776" loading="lazy">
+          <figure class="tile tile--hero" data-tile>
+            <img class="tile__img" src="/img/photos/gen-interior.webp" alt="Светлый кабинет стоматологии с креслом у окна" width="1536" height="1024" loading="lazy">
+            <figcaption class="tile__panel">
+              <span class="tile__figure num"><span data-count="50000">50 000</span>+</span>
+              <span class="tile__label">зубов восстановили врачи SLclinic за 20 лет</span>
+            </figcaption>
           </figure>
-          <article class="tile">
+          <figure class="tile tile--tower" data-tile>
+            <img class="tile__img" src="/img/photos/gen-hero-tower.webp" alt="Стеклянная башня Москва-Сити в солнечном свете" width="1536" height="1024" loading="lazy">
+            <figcaption class="tile__chip">Москва-Сити, Башня на Набережной, 1 этаж</figcaption>
+          </figure>
+          <article class="tile tile--ring" data-tile>
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring__arc" cx="60" cy="60" r="52" pathLength="100" data-ring="97"></circle>
+            </svg>
             <p class="tile__figure num"><span data-count="97">97</span>%</p>
-            <p class="tile__label">имплантаций без осложнений</p>
+            <p class="tile__label">имплантаций без осложнений, остальные переустановлены по гарантии</p>
           </article>
-          <article class="tile">
+          <article class="tile tile--soft" data-tile>
             <p class="tile__figure num">15‑20</p>
             <p class="tile__label">имплантаций в день во всех филиалах</p>
           </article>
-          <article class="tile tile--wide">
+          <article class="tile tile--wide" data-tile>
             <h3>Немецкое оборудование в каждом филиале</h3>
-            <p>Цифровой рентген и 3D-сканеры высокого разрешения: точный диагноз, элайнеры с минимальной погрешностью, имплантаты и виниры с расширенной гарантией.</p>
+            <p>Точный диагноз, элайнеры с минимальной погрешностью, имплантаты и виниры с расширенной гарантией.</p>
+            <ul class="gear" aria-label="Оборудование">
+              <li>Цифровой рентген</li><li>3D-сканеры зубов</li><li>Компьютерный томограф</li><li>Стоматологические установки</li><li>Vector</li><li>Philips ZOOM 4</li><li>Airflow</li>
+            </ul>
           </article>
-          <article class="tile tile--accent">
+          <article class="tile tile--accent" data-tile>
             <h3>Рассрочка 0%</h3>
             <p>и налоговый вычет 13% за лечение</p>
-            <a class="link" href="https://slclinic.ru/stomatologicheskie-uslugi/rassrochka">Условия</a>
+            <a class="link" href="https://slclinic.ru/stomatologicheskie-uslugi/rassrochka">Условия рассрочки</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Doctors -->
+    <!-- Doctors: a curved wall -->
     <section class="doctors" id="doctors" aria-labelledby="doctors-title" data-doctors>
       <div class="doctors__pin">
         <div class="container doctors__head">
           <h2 id="doctors-title">Врачи SLclinic</h2>
+          <p class="doctors__count num" aria-hidden="true"><span data-doc-index>01</span> / 06</p>
           <a class="link" href="https://slclinic.ru/category/vrachi">Все врачи</a>
         </div>
-        <ul class="doctors__track" data-track tabindex="0" aria-label="Врачи, листайте горизонтально">
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/11"><figure class="doc__photo" data-ripple><img src="/img/doctors/11.webp" alt="Фоменко Артём Олегович" width="1200" height="675" loading="lazy"></figure><h3>Фоменко Артём Олегович</h3><p>Главный врач, эксперт</p></a></li>
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/76"><figure class="doc__photo" data-ripple><img src="/img/doctors/76.webp" alt="Викулов Никита Русланович" width="1200" height="675" loading="lazy"></figure><h3>Викулов Никита Русланович</h3><p>Заместитель главного врача</p></a></li>
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/42"><figure class="doc__photo" data-ripple><img src="/img/doctors/42.webp" alt="Карпович Дмитрий Игоревич" width="1200" height="675" loading="lazy"></figure><h3>Карпович Дмитрий Игоревич</h3><p>Хирург-имплантолог</p></a></li>
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/5"><figure class="doc__photo" data-ripple><img src="/img/doctors/5.webp" alt="Морозов Владимир Сергеевич" width="1200" height="675" loading="lazy"></figure><h3>Морозов Владимир Сергеевич</h3><p>Заместитель главного врача, стоматолог</p></a></li>
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/37"><figure class="doc__photo" data-ripple><img src="/img/doctors/37.webp" alt="Жегин Денис Кириллович" width="1200" height="675" loading="lazy"></figure><h3>Жегин Денис Кириллович</h3><p>Заместитель главного врача</p></a></li>
-          <li class="doc"><a href="https://slclinic.ru/category/vrachi/63"><figure class="doc__photo" data-ripple><img src="/img/doctors/63.webp" alt="Демидов Алексей Олегович" width="1200" height="675" loading="lazy"></figure><h3>Демидов Алексей Олегович</h3><p>Заместитель главного врача, врач первичного осмотра</p></a></li>
-        </ul>
+        <div class="doctors__stage">
+          <ul class="doctors__track" data-track tabindex="0" aria-label="Врачи, листайте горизонтально">
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/11"><figure class="doc__photo" data-ripple><img src="/img/doctors/11.webp" alt="Фоменко Артём Олегович" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Фоменко Артём Олегович</h3><p>Главный врач, эксперт</p></div></a></li>
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/76"><figure class="doc__photo" data-ripple><img src="/img/doctors/76.webp" alt="Викулов Никита Русланович" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Викулов Никита Русланович</h3><p>Заместитель главного врача</p></div></a></li>
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/42"><figure class="doc__photo" data-ripple><img src="/img/doctors/42.webp" alt="Карпович Дмитрий Игоревич" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Карпович Дмитрий Игоревич</h3><p>Хирург-имплантолог</p></div></a></li>
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/5"><figure class="doc__photo" data-ripple><img src="/img/doctors/5.webp" alt="Морозов Владимир Сергеевич" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Морозов Владимир Сергеевич</h3><p>Заместитель главного врача, стоматолог</p></div></a></li>
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/37"><figure class="doc__photo" data-ripple><img src="/img/doctors/37.webp" alt="Жегин Денис Кириллович" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Жегин Денис Кириллович</h3><p>Заместитель главного врача</p></div></a></li>
+            <li class="doc" data-doc><a href="https://slclinic.ru/category/vrachi/63"><figure class="doc__photo" data-ripple><img src="/img/doctors/63.webp" alt="Демидов Алексей Олегович" width="1200" height="675" loading="lazy"></figure><div class="doc__meta"><h3>Демидов Алексей Олегович</h3><p>Заместитель главного врача, врач первичного осмотра</p></div></a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- Addresses as lanes -->
+    <!-- Addresses: lanes beside a schematic map -->
     <section class="addresses" id="addresses" aria-labelledby="addr-title">
       <div class="container">
         <div class="addresses__head">
           <h2 id="addr-title">Четыре клиники у метро</h2>
           <a class="link" href="https://yandex.ru/maps/org/slklinik/56078141017/">Открыть на Яндекс Картах</a>
         </div>
-        <ul class="lanes">
-          <li class="lane">
-            <p class="lane__metro">Деловой центр</p>
-            <div class="lane__main">
-              <h3>Москва-Сити</h3>
-              <p>Пресненская наб., 10, корп. А</p>
-              <details><summary>Как добраться</summary><p>Выход № 2, эскалатор к Афимоллу. Справа три полукруглые башни: клиника на 1 этаже 17-этажной Башни на Набережной.</p></details>
-            </div>
-            <p class="lane__time"><span class="num">1</span> мин пешком</p>
-          </li>
-          <li class="lane">
-            <p class="lane__metro">Достоевская</p>
-            <div class="lane__main">
-              <h3>Достоевская</h3>
-              <p>Селезнёвская ул., 34, корп. 3</p>
-              <details><summary>Как добраться</summary><p>Выход № 3, клиника в 10 шагах от метро.</p></details>
-            </div>
-            <p class="lane__time">10 шагов</p>
-          </li>
-          <li class="lane">
-            <p class="lane__metro">Авиамоторная</p>
-            <div class="lane__main">
-              <h3>Авиамоторная</h3>
-              <p>Красноказарменная ул., 14А, корп. 6</p>
-              <details><summary>Как добраться</summary><p>Выход № 4, прямо вдоль трамвайных путей до Авиамоторного проезда, перейти и сразу направо. Ориентир: ГОРЗДРАВ, SLclinic следующая дверь.</p></details>
-            </div>
-            <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
-          </li>
-          <li class="lane">
-            <p class="lane__metro">Ленинский проспект</p>
-            <div class="lane__main">
-              <h3>Ленинский проспект</h3>
-              <p>ул. Вавилова, 4</p>
-              <details><summary>Как добраться</summary><p>Выход № 2. Обойдите жёлтое восьмиэтажное здание Вавилова, 6 так, чтобы оно оставалось по левую руку.</p></details>
-            </div>
-            <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
-          </li>
-        </ul>
+        <div class="addresses__grid">
+          <ul class="lanes" data-lanes>
+            <li class="lane" data-clinic="city">
+              <div class="lane__main">
+                <p class="lane__metro">Деловой центр</p>
+                <h3>Москва-Сити</h3>
+                <p>Пресненская наб., 10, корп. А</p>
+                <details><summary>Как добраться</summary><p>Выход № 2, эскалатор к Афимоллу. Справа три полукруглые башни: клиника на 1 этаже 17-этажной Башни на Набережной.</p></details>
+              </div>
+              <p class="lane__time"><span class="num">1</span> мин пешком</p>
+            </li>
+            <li class="lane" data-clinic="dost">
+              <div class="lane__main">
+                <p class="lane__metro">Достоевская</p>
+                <h3>Достоевская</h3>
+                <p>Селезнёвская ул., 34, корп. 3</p>
+                <details><summary>Как добраться</summary><p>Выход № 3, клиника в 10 шагах от метро.</p></details>
+              </div>
+              <p class="lane__time">10 шагов</p>
+            </li>
+            <li class="lane" data-clinic="avia">
+              <div class="lane__main">
+                <p class="lane__metro">Авиамоторная</p>
+                <h3>Авиамоторная</h3>
+                <p>Красноказарменная ул., 14А, корп. 6</p>
+                <details><summary>Как добраться</summary><p>Выход № 4, прямо вдоль трамвайных путей до Авиамоторного проезда, перейти и сразу направо. Ориентир: ГОРЗДРАВ, SLclinic следующая дверь.</p></details>
+              </div>
+              <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
+            </li>
+            <li class="lane" data-clinic="len">
+              <div class="lane__main">
+                <p class="lane__metro">Ленинский проспект</p>
+                <h3>Ленинский проспект</h3>
+                <p>ул. Вавилова, 4</p>
+                <details><summary>Как добраться</summary><p>Выход № 2. Обойдите жёлтое восьмиэтажное здание Вавилова, 6 так, чтобы оно оставалось по левую руку.</p></details>
+              </div>
+              <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
+            </li>
+          </ul>
+          <figure class="map" data-map>
+            <svg viewBox="20 70 580 450" role="img" aria-labelledby="map-title">
+              <title id="map-title">Схема Москвы: клиники у метро Деловой центр, Достоевская, Авиамоторная и Ленинский проспект</title>
+              <path class="map__river" d="M -10 238 C 70 228 118 258 150 284 C 176 306 196 330 214 372 C 230 410 262 420 284 398 C 300 382 292 350 314 338 C 342 324 360 352 388 372 C 420 396 470 418 520 440 C 556 456 586 470 610 480" />
+              <ellipse class="map__ring map__ring--mck" cx="300" cy="300" rx="214" ry="196" />
+              <ellipse class="map__ring map__ring--ttk" cx="300" cy="300" rx="146" ry="134" />
+              <ellipse class="map__ring map__ring--sad" cx="300" cy="300" rx="64" ry="58" />
+              <circle class="map__center" cx="300" cy="300" r="4" />
+              <g class="pin" data-pin="city" transform="translate(157 290)"><circle class="pin__pulse" r="12" /><circle class="pin__dot" r="11" /><text x="-16" y="-20" text-anchor="end">Деловой центр</text></g>
+              <g class="pin" data-pin="dost" transform="translate(312 208)"><circle class="pin__pulse" r="12" /><circle class="pin__dot" r="11" /><text x="16" y="-16">Достоевская</text></g>
+              <g class="pin" data-pin="avia" transform="translate(470 312)"><circle class="pin__pulse" r="12" /><circle class="pin__dot" r="11" /><text x="0" y="-22" text-anchor="middle">Авиамоторная</text></g>
+              <g class="pin" data-pin="len" transform="translate(244 440)"><circle class="pin__pulse" r="12" /><circle class="pin__dot" r="11" /><text x="16" y="28">Ленинский проспект</text></g>
+            </svg>
+            <figcaption class="map__note">Схема, не в масштабе. Кольца: Садовое, ТТК, МЦК.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
-
     <!-- Booking -->
     <section class="book" id="book" aria-labelledby="book-title">
       <div class="book__light" aria-hidden="true"><canvas data-caustics="book"></canvas></div>
