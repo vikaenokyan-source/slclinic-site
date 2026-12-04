@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLclinic, стоматология в Москве</title>
+  <meta name="description" content="Сеть стоматологий SLclinic в Москве с 2003 года: имплантация за 59 990 ₽, элайнеры, отбеливание ZOOM 4. Четыре клиники у метро, с 7:00 до 23:00 без выходных.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__bar">
+      <a class="nav__brand" href="#top" aria-label="SLclinic, на главную">
+        <img src="/img/logo.svg" alt="" width="36" height="36">
+        <span>SLclinic</span>
+      </a>
+      <nav class="nav__links" aria-label="Основное меню">
+        <a href="#promo">Акции</a>
+        <a href="#prices">Цены</a>
+        <div class="nav__drop">
+          <button class="nav__drop-btn" type="button" aria-expanded="false" aria-controls="services-menu">Услуги</button>
+          <div class="mega" id="services-menu" hidden>
+            <ul class="mega__list">
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/akcija-na-implantaciju-vosstanovlenie-utrachennyh-zubov"><span>Имплантация</span><small>от 59 990 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/all-on-4-6"><span>All-on-4 и All-on-6</span><small>все зубы сразу</small></a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/jelajnery-invisilign-ispravlenie-prikusa-kapami"><span>Элайнеры</span><small>от 150 000 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/akcija-na-otbelivanie-zubov-zoom-4"><span>Отбеливание Philips ZOOM 4</span><small>29 990 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/category/stomatologicheskie-uslugi"><span>Виниры E-max</span><small>34 990 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/category/stomatologicheskie-uslugi"><span>Vector-терапия дёсен</span><small>19 990 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/kompjuternaja-tomografija-zubov"><span>3D КТ зубов</span><small>990 ₽</small></a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/professionalnaja-chistka-zubov-air-flow"><span>Гигиена Airflow</span><small>в комплексе от 7 490 ₽</small></a></li>
+            </ul>
+            <a class="mega__card" href="https://slclinic.ru/stomatologicheskie-uslugi/certificates">
+              <span class="mega__card-title">Подарочные сертификаты</span>
+              <span class="mega__card-text">Здоровая улыбка в подарок близким</span>
+            </a>
+          </div>
+        </div>
+        <a href="#doctors">Врачи</a>
+        <a href="#about">О клинике</a>
+        <a href="#addresses">Адреса</a>
+      </nav>
+      <div class="nav__end">
+        <a class="nav__phone" href="tel:+74950454545"><span class="num">+7 (495) 045-45-45</span><small>ежедневно с 7:00 до 23:00</small></a>
+        <a class="btn btn--sm" href="#book">Записаться</a>
+        <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#promo">Акции</a><a href="#prices">Цены</a><a href="#implant">Имплантация</a><a href="#doctors">Врачи</a><a href="#about">О клинике</a><a href="#addresses">Адреса</a>
+      <a class="mobile-menu__phone num" href="tel:+74950454545">+7 (495) 045-45-45</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + implant story share one sticky stage -->
+    <section class="stage" id="top" data-stage aria-label="SLclinic">
+      <div class="stage__sticky">
+        <div class="stage__light" aria-hidden="true"><canvas class="stage__canvas" data-implant></canvas></div>
+
+        <div class="container stage__grid">
+          <div class="hero" data-hero>
+            <h1 class="hero__title" data-split>Ваши здоровье и бюджет: наш приоритет</h1>
+            <p class="hero__lead lead">Сеть стоматологий в Москве с 2003 года: четыре клиники у метро.</p>
+            <div class="hero__actions">
+              <a class="btn" href="#book">Записаться на приём</a>
+              <a class="btn btn--clear" href="#promo">Смотреть акции</a>
+            </div>
+            <ul class="hero__facts">
+              <li>С 7:00 до 23:00 без выходных</li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/rassrochka">Рассрочка 0%</a></li>
+              <li><a href="https://slclinic.ru/stomatologicheskie-uslugi/nalogovyj-vychet-vozvrat-13-potrachennyh-na-lechenie">Налоговый вычет 13%</a></li>
+            </ul>
+          </div>
+
+          <div class="story" id="implant" data-story>
+            <article class="story__step" data-step="0">
+              <h2 class="story__title">Имплантация под ключ</h2>
+              <p class="story__price num">59 990 ₽</p>
+              <p class="story__text">Имплантат, абатмент и циркониевая коронка в одной цене. Коронка в подарок, акция ограничена.</p>
+            </article>
+            <article class="story__step" data-step="1">
+              <h2 class="story__title">Циркониевая коронка в подарок</h2>
+              <p class="story__text">Прочная и неотличимая от своего зуба. Изготавливаем по 3D-скану.</p>
+            </article>
+            <article class="story__step" data-step="2">
+              <h2 class="story__title">Абатмент соединяет коронку и корень</h2>
+              <p class="story__text">Подбираем под систему имплантата и форму десны.</p>
+            </article>
+            <article class="story__step" data-step="3">
+              <h2 class="story__title">Имплантаты Osstem, Straumann, Nobel</h2>
+              <p class="story__text">От 15 до 20 имплантаций в день во всех филиалах. Более 97% без осложнений, остальные переустанавливаем по гарантии.</p>
+              <a class="btn" href="#book">Записаться на консультацию</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="stage__progress" aria-hidden="true"><span data-progress></span></div>
+      </div>
+    </section>
+
+    <!-- Promotions fan -->
+    <section class="promo" id="promo" aria-labelledby="promo-title">
+      <div class="container promo__head">
+        <h2 id="promo-title">Акции для вашей красоты и здоровья</h2>
+        <a class="link" href="https://slclinic.ru/akcii">Все акции</a>
+      </div>
+      <div class="promo__deck" data-deck>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-implant" data-alt="Имплантат с коронкой">
+            <img src="/img/photos/implant.webp" alt="Имплантат с циркониевой коронкой" width="1063" height="1890" loading="lazy" style="object-position: 30% 78%">
+          </figure>
+          <div class="card__body">
+            <h3>Имплантация</h3>
+            <p class="card__price num">59 990 ₽</p>
+            <p class="card__note">Коронка в подарок</p>
+            <a class="card__more" href="https://slclinic.ru/stomatologicheskie-uslugi/akcija-na-implantaciju-vosstanovlenie-utrachennyh-zubov">Подробнее <span class="visually-hidden">об имплантации</span></a>
+          </div>
+        </article>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-allon4" data-alt="Улыбка после протезирования All-on-4">
+            <img src="/img/photos/patient.webp" alt="Пациентка в кресле SLclinic" width="1380" height="776" loading="lazy" style="object-position: 70% 50%">
+          </figure>
+          <div class="card__body">
+            <h3>All-on-4 и All-on-6</h3>
+            <p class="card__price">Все зубы сразу</p>
+            <p class="card__note">на имплантатах</p>
+            <a class="card__more" href="https://slclinic.ru/stomatologicheskie-uslugi/all-on-4-6">Подробнее <span class="visually-hidden">об All-on-4</span></a>
+          </div>
+        </article>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-aligner" data-alt="Прозрачный элайнер в солнечном свете">
+            <img src="/img/photos/aligner.webp" alt="Элайнеры SLlign" width="531" height="945" loading="lazy" style="object-position: 50% 60%">
+          </figure>
+          <div class="card__body">
+            <h3>Элайнеры</h3>
+            <p class="card__price num">от 150 000 ₽</p>
+            <p class="card__note">100% результат</p>
+            <a class="card__more" href="https://slclinic.ru/stomatologicheskie-uslugi/jelajnery-invisilign-ispravlenie-prikusa-kapami">Подробнее <span class="visually-hidden">об элайнерах</span></a>
+          </div>
+        </article>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-zoom" data-alt="Отбеливание Philips ZOOM 4">
+            <img src="/img/photos/zoom.webp" alt="Отбеливание лампой Philips ZOOM 4" width="1380" height="776" loading="lazy" style="object-position: 60% 50%">
+          </figure>
+          <div class="card__body">
+            <h3>Отбеливание Philips ZOOM 4</h3>
+            <p class="card__price num">29 990 ₽ <s>54 000 ₽</s></p>
+            <p class="card__note">+ Airflow и 3D КТ, оригинал</p>
+            <a class="card__more" href="https://slclinic.ru/stomatologicheskie-uslugi/akcija-na-otbelivanie-zubov-zoom-4">Подробнее <span class="visually-hidden">об отбеливании</span></a>
+          </div>
+        </article>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-veneers" data-alt="Керамические виниры E-max">
+            <img src="/img/photos/otbel.webp" alt="Голливудские виниры" width="576" height="1024" loading="lazy" style="object-position: 50% 40%">
+          </figure>
+          <div class="card__body">
+            <h3>Голливудские виниры E-max</h3>
+            <p class="card__price num">34 990 ₽ <s>45 000 ₽</s></p>
+            <p class="card__note">Акция ограничена</p>
+            <a class="card__more" href="https://slclinic.ru/category/stomatologicheskie-uslugi">Подробнее <span class="visually-hidden">о винирах</span></a>
+          </div>
+        </article>
+        <article class="card" data-card>
+          <figure class="card__media" data-slot="promo-vector" data-alt="Аппарат Vector">
+            <img src="/img/photos/vector.webp" alt="Аппарат Vector для лечения дёсен" width="531" height="944" loading="lazy" style="object-position: 50% 55%">
+          </figure>
+          <div class="card__body">
+            <h3>Vector-терапия</h3>
+            <p class="card__price num">19 990 ₽ <s>25 000 ₽</s></p>
+            <p class="card__note">Немецкий метод лечения дёсен</p>
+            <a class="card__more" href="https://slclinic.ru/category/stomatologicheskie-uslugi">Подробнее <span class="visually-hidden">о Vector-терапии</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="container promo__hint" data-drag-hint>Карточку можно потянуть</p>
+    </section>
+
+    <!-- First-visit prices -->
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <h2 id="prices-title">Знакомство с SL</h2>
+        <p class="lead prices__lead">Первый визит по цене, которая не пугает.</p>
+        <div class="prices__grid">
+          <article class="price price--lead">
+            <h3>Гигиена Airflow, ультразвук, 3D КТ и консультация врача</h3>
+            <p class="price__now num">7 490 ₽</p>
+            <p class="price__was num"><s>14 000 ₽</s></p>
+            <a class="btn" href="#book">Записаться</a>
+          </article>
+          <article class="price">
+            <h3>3D КТ зубов с рекомендациями профильного врача</h3>
+            <p class="price__now num">990 ₽</p>
+            <p class="price__was num"><s>4 000 ₽</s></p>
+            <a class="btn btn--clear" href="https://slclinic.ru/stomatologicheskie-uslugi/kompjuternaja-tomografija-zubov">Подробнее <span class="visually-hidden">о КТ</span></a>
+          </article>
+          <article class="price">
+            <h3>Удаление любого зуба и 3D КТ всей полости рта</h3>
+            <p class="price__now num">3 990 ₽</p>
+            <p class="price__was num"><s>14 000 ₽</s></p>
+            <a class="btn btn--clear" href="https://slclinic.ru/ceny">Все цены</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About bento -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">Создаём здоровые улыбки с 2003 года</h2>
+        <div class="bento" data-bento>
+          <div class="bento__sweep" aria-hidden="true"></div>
+          <article class="tile tile--figure">
+            <p class="tile__figure num"><span data-count="50000">50 000</span>+</p>
+            <p class="tile__label">восстановленных зубов за 20 лет</p>
+          </article>
+          <figure class="tile tile--photo" data-slot="about-interior" data-alt="Кабинет SLclinic">
+            <img src="/img/photos/assistants.webp" alt="Врач и ассистент SLclinic во время лечения" width="1380" height="776" loading="lazy">
+          </figure>
+          <article class="tile">
+            <p class="tile__figure num"><span data-count="97">97</span>%</p>
+            <p class="tile__label">имплантаций без осложнений</p>
+          </article>
+          <article class="tile">
+            <p class="tile__figure num">15‑20</p>
+            <p class="tile__label">имплантаций в день во всех филиалах</p>
+          </article>
+          <article class="tile tile--wide">
+            <h3>Немецкое оборудование в каждом филиале</h3>
+            <p>Цифровой рентген и 3D-сканеры высокого разрешения: точный диагноз, элайнеры с минимальной погрешностью, имплантаты и виниры с расширенной гарантией.</p>
+          </article>
+          <article class="tile tile--accent">
+            <h3>Рассрочка 0%</h3>
+            <p>и налоговый вычет 13% за лечение</p>
+            <a class="link" href="https://slclinic.ru/stomatologicheskie-uslugi/rassrochka">Условия</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors -->
+    <section class="doctors" id="doctors" aria-labelledby="doctors-title" data-doctors>
+      <div class="doctors__pin">
+        <div class="container doctors__head">
+          <h2 id="doctors-title">Врачи SLclinic</h2>
+          <a class="link" href="https://slclinic.ru/category/vrachi">Все врачи</a>
+        </div>
+        <ul class="doctors__track" data-track tabindex="0" aria-label="Врачи, листайте горизонтально">
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/11"><figure class="doc__photo" data-ripple><img src="/img/doctors/11.webp" alt="Фоменко Артём Олегович" width="1200" height="675" loading="lazy"></figure><h3>Фоменко Артём Олегович</h3><p>Главный врач, эксперт</p></a></li>
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/76"><figure class="doc__photo" data-ripple><img src="/img/doctors/76.webp" alt="Викулов Никита Русланович" width="1200" height="675" loading="lazy"></figure><h3>Викулов Никита Русланович</h3><p>Заместитель главного врача</p></a></li>
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/42"><figure class="doc__photo" data-ripple><img src="/img/doctors/42.webp" alt="Карпович Дмитрий Игоревич" width="1200" height="675" loading="lazy"></figure><h3>Карпович Дмитрий Игоревич</h3><p>Хирург-имплантолог</p></a></li>
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/5"><figure class="doc__photo" data-ripple><img src="/img/doctors/5.webp" alt="Морозов Владимир Сергеевич" width="1200" height="675" loading="lazy"></figure><h3>Морозов Владимир Сергеевич</h3><p>Заместитель главного врача, стоматолог</p></a></li>
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/37"><figure class="doc__photo" data-ripple><img src="/img/doctors/37.webp" alt="Жегин Денис Кириллович" width="1200" height="675" loading="lazy"></figure><h3>Жегин Денис Кириллович</h3><p>Заместитель главного врача</p></a></li>
+          <li class="doc"><a href="https://slclinic.ru/category/vrachi/63"><figure class="doc__photo" data-ripple><img src="/img/doctors/63.webp" alt="Демидов Алексей Олегович" width="1200" height="675" loading="lazy"></figure><h3>Демидов Алексей Олегович</h3><p>Заместитель главного врача, врач первичного осмотра</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Addresses as lanes -->
+    <section class="addresses" id="addresses" aria-labelledby="addr-title">
+      <div class="container">
+        <div class="addresses__head">
+          <h2 id="addr-title">Четыре клиники у метро</h2>
+          <a class="link" href="https://yandex.ru/maps/org/slklinik/56078141017/">Открыть на Яндекс Картах</a>
+        </div>
+        <ul class="lanes">
+          <li class="lane">
+            <p class="lane__metro">Деловой центр</p>
+            <div class="lane__main">
+              <h3>Москва-Сити</h3>
+              <p>Пресненская наб., 10, корп. А</p>
+              <details><summary>Как добраться</summary><p>Выход № 2, эскалатор к Афимоллу. Справа три полукруглые башни: клиника на 1 этаже 17-этажной Башни на Набережной.</p></details>
+            </div>
+            <p class="lane__time"><span class="num">1</span> мин пешком</p>
+          </li>
+          <li class="lane">
+            <p class="lane__metro">Достоевская</p>
+            <div class="lane__main">
+              <h3>Достоевская</h3>
+              <p>Селезнёвская ул., 34, корп. 3</p>
+              <details><summary>Как добраться</summary><p>Выход № 3, клиника в 10 шагах от метро.</p></details>
+            </div>
+            <p class="lane__time">10 шагов</p>
+          </li>
+          <li class="lane">
+            <p class="lane__metro">Авиамоторная</p>
+            <div class="lane__main">
+              <h3>Авиамоторная</h3>
+              <p>Красноказарменная ул., 14А, корп. 6</p>
+              <details><summary>Как добраться</summary><p>Выход № 4, прямо вдоль трамвайных путей до Авиамоторного проезда, перейти и сразу направо. Ориентир: ГОРЗДРАВ, SLclinic следующая дверь.</p></details>
+            </div>
+            <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
+          </li>
+          <li class="lane">
+            <p class="lane__metro">Ленинский проспект</p>
+            <div class="lane__main">
+              <h3>Ленинский проспект</h3>
+              <p>ул. Вавилова, 4</p>
+              <details><summary>Как добраться</summary><p>Выход № 2. Обойдите жёлтое восьмиэтажное здание Вавилова, 6 так, чтобы оно оставалось по левую руку.</p></details>
+            </div>
+            <p class="lane__time"><span class="num">1,5</span> мин пешком</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book__light" aria-hidden="true"><canvas data-caustics="book"></canvas></div>
+      <div class="container book__grid">
+        <div class="book__copy">
+          <h2 id="book-title">Запишитесь на приём</h2>
+          <p class="lead">Перезвоним, подберём клинику и удобное время.</p>
+          <p class="book__alt">Или напишите: <a href="https://t.me/slclinic_chat_bot">Telegram</a>, <a href="https://wa.me/message/RKNVWJ3SXCBMN1">WhatsApp</a>, <a href="https://max.ru/id7743503014_bot">MAX</a></p>
+        </div>
+        <form class="form" data-endpoint="" novalidate>
+          <div class="field">
+            <label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="field__opt">необязательно</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email">
+          </div>
+          <button class="btn btn--block" type="submit">Записаться</button>
+          <p class="form__help" id="form-help" aria-live="polite"></p>
+          <p class="form__legal">Нажимая кнопку, вы соглашаетесь с <a href="https://slclinic.ru/pravovaja-informacija#obrabotka">обработкой персональных данных</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__cols">
+      <nav aria-label="Разделы">
+        <h2 class="footer__h">Клиника</h2>
+        <a href="#promo">Акции</a><a href="https://slclinic.ru/ceny">Цены</a><a href="#doctors">Врачи</a><a href="https://slclinic.ru/category/stomatologicheskie-uslugi">Услуги</a><a href="#about">О клинике</a><a href="#addresses">Адреса</a>
+      </nav>
+      <nav aria-label="Пациентам">
+        <h2 class="footer__h">Пациентам</h2>
+        <a href="https://slclinic.ru/stomatologicheskie-uslugi/nalogovyj-vychet-vozvrat-13-potrachennyh-na-lechenie">Налоговый вычет 13%</a><a href="https://slclinic.ru/stomatologicheskie-uslugi/rassrochka">Рассрочка 0%</a><a href="https://slclinic.ru/stomatologicheskie-uslugi/certificates">Подарочные сертификаты</a><a href="https://slclinic.ru/">Личный кабинет</a><a href="https://hh.ru/employer/906149">Вакансии</a>
+      </nav>
+      <nav aria-label="Популярное">
+        <h2 class="footer__h">Популярное</h2>
+        <a href="https://slclinic.ru/stomatologicheskie-uslugi/kompjuternaja-tomografija-zubov">КТ</a><a href="https://slclinic.ru/stomatologicheskie-uslugi/professionalnaja-chistka-zubov-air-flow">Airflow</a><a href="https://slclinic.ru/stomatologicheskie-uslugi/akcija-na-implantaciju-vosstanovlenie-utrachennyh-zubov">Имплантаты</a>
+      </nav>
+      <nav aria-label="Документы">
+        <h2 class="footer__h">Документы</h2>
+        <a href="https://slclinic.ru/pravovaja-informacija">Правовая информация</a><a href="https://slclinic.ru/pravovaja-informacija#garsroki">Гарантийные сроки</a><a href="https://slclinic.ru/pravovaja-informacija#obrabotka">Обработка персональных данных</a>
+      </nav>
+      <div class="footer__contact">
+        <a class="footer__phone num" href="tel:+74950454545">+7 (495) 045-45-45</a>
+        <p>Ежедневно с 7:00 до 23:00</p>
+        <p class="footer__msg"><a href="https://t.me/slclinic_chat_bot">Telegram</a> <a href="https://wa.me/message/RKNVWJ3SXCBMN1">WhatsApp</a> <a href="https://max.ru/id7743503014_bot">MAX</a></p>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">
+      <canvas data-caustics="mark"></canvas>
+      <span class="footer__mark-text">SLclinic</span>
+    </div>
+    <div class="container footer__legal">
+      <p>© Стоматология SLclinic, 2003‑2026. Лицензия Л041-01137-77/00351304</p>
+      <p>Концепт редизайна, не официальный сайт клиники. Фотографии: SLclinic.</p>
+    </div>
+  </footer>
+</body>
+</html>
